@@ -6,7 +6,7 @@ const port = Number(process.argv[2] ?? 8731);
 const files = new Map([
   ["index.html", "text/html; charset=utf-8"],
   ["styles.css", "text/css; charset=utf-8"],
-  ...["data.js", "replacement.js", "planner.js", "app.js"].map((file) => [file, "text/javascript; charset=utf-8"]),
+  ...["data.js", "replacement.js", "planner.js", "family-guide.js", "family-guide-view.js", "app.js"].map((file) => [file, "text/javascript; charset=utf-8"]),
   ...["icon.svg", "calendar-art.svg"].map((file) => [file, "image/svg+xml"]),
   ["国家免疫规划疫苗儿童免疫程序及说明（2026年版）.pdf", "application/pdf"],
 ]);

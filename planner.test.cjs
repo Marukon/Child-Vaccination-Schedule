@@ -23,7 +23,7 @@ test("every comparison refers to valid, uniquely identified doses and a single o
       seen.add(dose.id);
     }
   }
-  assert.deepEqual(data.catalog.map((c) => c.id), Array.from({length:35}, (_, i) => i + 1));
+  assert.deepEqual(data.catalog.map((c) => c.id), Array.from({length:37}, (_, i) => i + 1));
   assert.ok(data.schedule.every((t) => data.catalog.some((c) => c.id === t.catalogId)));
   for (const c of data.catalog) {
     if (c.source) assert.ok(data.sources.some((source) => source.id === c.source && source.url.startsWith("https://")));

@@ -7,12 +7,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="家庭儿童疫苗接种计划、方案对比与接种记录。">
   <title>接种日历 · 儿童疫苗规划</title>
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <script src="data.js?v=3.1" defer></script>
-  <script src="replacement.js?v=3.1" defer></script>
-  <script src="planner.js?v=3.1" defer></script>
-  <script src="app.js?v=3.1" defer></script>
+  <script src="data.js?v=3.2" defer></script>
+  <script src="replacement.js?v=3.2" defer></script>
+  <script src="planner.js?v=3.2" defer></script>
+  <script src="family-guide.js?v=3.2" defer></script>
+  <script src="family-guide-view.js?v=3.2" defer></script>
+  <script src="app.js?v=3.2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -21,6 +23,7 @@
       <a class="brand" href="#main"><img src="icon.svg" alt="" width="38" height="38"> 接种日历</a>
       <nav class="tabs" aria-label="页面内容">
         <button class="tab is-active" type="button" data-tab="plan" aria-pressed="true" aria-controls="planPanel">接种计划</button>
+        <button class="tab" type="button" data-tab="guide" aria-pressed="false" aria-controls="guidePanel">家庭指南</button>
         <button class="tab" type="button" data-tab="catalog" aria-pressed="false" aria-controls="catalogPanel">疫苗资料</button>
         <button class="tab" type="button" data-tab="sources" aria-pressed="false" aria-controls="sourcesPanel">参考依据</button>
       </nav>
@@ -42,7 +45,7 @@
             </form>
           </div>
           <div id="visitContent" hidden></div>
-          <div class="hero-links"><a href="#replacement-title">比较替代方案 <span aria-hidden="true">↗</span></a><a id="timelineLink" href="#timeline-title">按年龄浏览 <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-links"><a href="#replacement-title">比较替代方案 <span aria-hidden="true">↗</span></a><button class="hero-tool" type="button" data-guide-to="budget">算一算预算 <span aria-hidden="true">↗</span></button><a id="timelineLink" href="#timeline-title">按年龄浏览 <span aria-hidden="true">↓</span></a></div>
         </div>
         <img class="hero-art" src="calendar-art.svg" width="455" height="220" alt="">
       </section>
@@ -114,6 +117,41 @@
       </div>
     </div>
 
+    <section id="guidePanel" class="tab-panel secondary-page family-guide" aria-labelledby="guideTitle" hidden>
+      <div class="guide-head">
+        <h1 id="guideTitle" tabindex="-1">家庭接种指南</h1>
+        <nav class="guide-nav" aria-label="家庭指南工具">
+          <button type="button" data-guide-to="budget" aria-controls="budgetPane" aria-pressed="true">算预算</button>
+          <button type="button" data-guide-to="month" aria-controls="monthPane" aria-pressed="false">按月龄查</button>
+          <button type="button" data-guide-to="school" aria-controls="schoolPane" aria-pressed="false">入托入学核对</button>
+        </nav>
+      </div>
+      <section id="budgetPane" aria-labelledby="budgetTitle">
+        <div class="guide-intro"><div><h2 id="budgetTitle">0–6 岁，三种组合花多少？</h2><p>按婴儿期开始接种估算到满 6 周岁。选一个组合，查看原门诊公示价和剂数。</p></div>
+          <label class="guide-control">灭活流感预算<select id="guideFlu"><option value="7">6 季：首季 2 剂，其余各 1 剂</option><option value="6">6 季：每季 1 剂</option><option value="0">暂不计流感</option></select></label></div>
+        <fieldset class="scenario-grid" id="scenarioCards"><legend class="sr-only">选择要查看的预算组合</legend></fieldset>
+        <div id="budgetDetail" class="guide-paper"></div>
+        <p class="guide-note">注射和口服各计一次给药；同日可有多个项目。流感季数仅用于估算，实际剂数按当季产品及接种史确定。</p>
+      </section>
+      <section id="monthPane" aria-labelledby="monthTitle" hidden>
+        <div class="guide-intro"><div><h2 id="monthTitle">这个月龄，可以查哪些项目？</h2><p>按整月龄查常规程序和自费示例，不需要填写生日。</p></div></div>
+        <form id="guideAgeForm" class="guide-form"><label for="guideAge">已满月龄（0–216）</label>
+          <div><input type="number" id="guideAge" min="0" max="216" step="1" value="2" required><button class="button button--primary" type="submit">查看月龄</button>
+          <button class="button" id="guideLocate" type="button" hidden>定位到孩子月龄</button></div></form>
+        <div id="monthResult" class="guide-paper"></div>
+      </section>
+      <section id="schoolPane" aria-labelledby="schoolTitle" hidden>
+        <div class="guide-intro"><div><h2 id="schoolTitle">入托入学前，和接种证对一遍</h2><p>按 2026 年版程序列出核对日已到龄的 0–6 岁项目。旧程序记录和当地增加的项目，正式查验时由接种单位核对。</p></div>
+          <button type="button" class="button" id="guidePrint">打印核对清单</button></div>
+        <div class="school-controls"><label id="schoolStageRow" class="guide-control">查看年龄<select id="schoolStage"><option value="24">满 2 岁</option><option value="36" selected>满 3 岁</option><option value="72">满 6 岁</option></select></label>
+          <form id="schoolDateForm" class="guide-form" hidden><label for="schoolDate">核对日期</label><div><input type="date" id="schoolDate" required><button type="submit" class="button">更新清单</button></div></form>
+          <label id="openOnlyRow" class="check-line" hidden><input type="checkbox" id="schoolOpenOnly">只看待核对</label></div>
+        <div id="schoolResult" class="guide-paper"></div>
+        <p class="guide-note">请带接种证向门诊核对当地增加的项目、联合疫苗及既往剂次。<a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202102/t20210209_513069.html" target="_blank" rel="noopener">教育部、国家卫生健康委查验办法 ↗</a></p>
+      </section>
+      <p id="guideFeedback" class="sr-only" role="status"></p>
+    </section>
+
     <section id="catalogPanel" class="tab-panel secondary-page" aria-labelledby="catalog-title" hidden>
       <div class="section-intro">
         <p class="eyebrow">名称 · 程序 · 适用情况</p>
@@ -130,7 +168,7 @@
       <div class="section-intro">
         <p class="eyebrow">文档与来源</p>
         <h1 id="sources-title">接种计划的参考依据</h1>
-        <p>核对日期：2026 年 11 月 24 日。全国常规程序、当季指南和当地产品资料分别列出。</p>
+        <p>核对日期：2026 年 11 月 30 日。全国常规程序、当季指南和当地产品资料分别列出。</p>
       </div>
       <div class="source-columns">
         <section class="panel source-panel"><h2>接种程序说明</h2><ol id="correctionList"></ol></section>

@@ -153,7 +153,7 @@
       const has = hasRecord(state, item.id);
       const actual = parse(state.actualDates[item.id]);
       const done = actual ? actual <= asOf : Boolean(state.completed[item.id]);
-      const caution = item.pastWindow ? "已到需核对周龄或间隔的时间，请先查接种证；可补录既往实际接种。" : dateCaution(state, item, item.plannedDate, byBaseId);
+      const caution = !has && item.catalogId === 23 && asOf >= shift(birth,72) ? "已满 6 周岁，请核对既往 EV71 记录；此处保留婴儿期参考日期。" : item.pastWindow ? "已到需核对周龄或间隔的时间，请先查接种证；可补录既往实际接种。" : dateCaution(state, item, item.plannedDate, byBaseId);
       return { ...item, caution, hasRecord: has, done, actualAfterView: Boolean(actual && actual > asOf),
         status: done ? "done" : !item.applicable ? "not-applicable" : item.replacedBy ? "replaced"
           : !item.planned ? "not-planned" : (item.review || caution) ? "review" : item.plannedDate < asOf ? "overdue" : item.plannedDate <= end ? "upcoming" : "later",
@@ -188,6 +188,7 @@
     if (item.id === "task-4" && date >= shift(birth, 48)) return "已满 4 周岁，常规程序不再补种卡介苗。";
     if ([ "task-28","task-36"].includes(item.id) && date >= shift(birth, 24)) return "已满 24 月龄，A 群多糖程序不再适用，请门诊核对儿童期流脑安排。";
     if (item.catalogId === 5 && date >= shift(birth, 84)) return "已满 7 周岁，百白破后续接种请按既往记录向门诊核对。";
+    if (item.catalogId === 23 && (date < shift(birth,6) || date >= shift(birth,72))) return "EV71 从满 6 月龄起适用，请在产品获批年龄内与门诊核对日期。";
     if (item.catalogId === 14) {
       if (date < shift(birth, 0, 42) || date > shift(birth, 0, item.previous ? 230 : 90))
         return item.previous ? "请核对五价轮状的周龄窗口（全程不晚于 32 周龄）。" : "请核对五价轮状首剂 6–12 周龄的窗口。";

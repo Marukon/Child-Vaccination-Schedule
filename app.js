@@ -188,6 +188,7 @@
     renderSummary();
     renderReplacement();
     renderTimeline();
+    familyGuide.refresh();
   }
 
   function scheduleText(entry) {
@@ -203,9 +204,10 @@
     $("catalogGrid").innerHTML = filtered.map((entry) => {
       const source = sourceItem(entry.source);
       const schedule = scheduleText(entry);
+      const bands = entry.startRegimens ? `<div class="catalog-regimens"><strong>沛儿 13 · 按首次接种年龄查看</strong><p>适用于此前未接种肺炎球菌结合疫苗的儿童。</p><ul>${entry.startRegimens.map(b=>`<li><strong>${esc(b.age)}：${b.count} 剂</strong><span>${esc(b.detail)}</span></li>`).join("")}</ul></div>` : "";
       return `<details id="ref-${entry.id}" class="panel catalog-card"><summary>
         <span><strong>${esc(entry.name)}</strong><small>${esc(entry.prevents)}</small></span><span class="badge badge--${entry.type === "免疫规划" ? "free" : "paid"}">${entry.type}</span></summary>
-        <div class="ref-body">${schedule ? `<p class="ref-regimen"><strong>常规程序</strong>　${esc(schedule)}</p>` : ""}<p>${esc(entry.note)}</p>
+        <div class="ref-body">${schedule ? `<p class="ref-regimen"><strong>常规程序</strong>　${esc(schedule)}</p>` : ""}<p>${esc(entry.note)}</p>${bands}
         ${entry.route ? `<p><strong>接种方式</strong>　${esc(entry.route)}</p>` : ""}
         ${entry.care ? `<p>${esc(entry.care)}</p>` : ""}
         ${entry.price ? `<p class="dialog-hint">费用参考：${esc(entry.price)}</p>` : ""}
@@ -329,7 +331,8 @@
   function closeAndRender(dialog, trigger) {
     dialog.close();
     renderAll();
-    (trigger() || $("timeline-title")).focus({ preventScroll: true });
+    const target = trigger();
+    (target?.getClientRects().length ? target : !$("guidePanel").hidden ? $("guideTitle") : $("timeline-title")).focus({ preventScroll: true });
   }
 
   $("comparisonForm").addEventListener("change", (event) => {
@@ -403,6 +406,14 @@
     }
     if (button.dataset.edit) openTask(button.dataset.edit);
     if (button.id === "checkHpv") { $("profileDetails").open = true; $("childGender").focus(); }
+    if (button.dataset.planFamily) {
+      const id = Number(button.dataset.planFamily);
+      showTab("plan");
+      if (!state.birthDate) { $("startBirth").focus(); return; }
+      if (id === 28) { $("seasonButton").focus(); $("seasonButton").click(); return; }
+      const term = ({16:"13价肺炎",14:"五价轮状",23:"EV71",24:"水痘"})[id];
+      if (term) { $("scheduleSearch").value = term; $("scheduleFilter").value = button.dataset.destination === "records" ? "done" : "paid"; renderTimeline(); $("timeline-title").focus(); }
+    }
     if (button.dataset.reference) {
       showTab("catalog"); $("catalogType").value = ""; $("catalogSearch").value = catalogItem(Number(button.dataset.reference)).name; renderCatalog();
       const ref = $("ref-" + button.dataset.reference); ref.open = true; ref.querySelector("summary").focus();
@@ -488,6 +499,7 @@
       tab.setAttribute("aria-pressed", String(selected));
       $(tab.getAttribute("aria-controls")).hidden = !selected;
     }
+    if (id === "guide") familyGuide.refresh();
   }
   document.querySelector(".tabs").addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");
@@ -583,6 +595,7 @@
     renderAll();
   });
 
+  const familyGuide = window.mountFamilyGuide({getState: () => state, getItems: () => items, showTab, age, names, money, esc});
   renderAll();
   renderCatalog();
   renderSources();

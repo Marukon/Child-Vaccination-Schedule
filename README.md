@@ -10,17 +10,26 @@
 - **记录当季流感**：在「流感疫苗」选择门诊核对的本季剂数和首剂日期，首次灭活两剂程序的第二剂按首剂后至少 4 周推算。每季分开保存，未录入的接种史由家庭核实。页面用当年 7 月至次年 6 月归档，实际接种时机以当地流行季和门诊安排为准。
 - **调整或备份**：展开孩子资料可补充性别（用于核对 HPV 资格）、切换查看日期或「跟随今天」。打印会列出完整计划和已有记录。数据仅在当前浏览器、当前地址保存，换设备或浏览器时用「打印与备份」导出和导入。旧备份保留实际日期、手动排期、原单项流感记录和有记录的示例档案。
 
+## 家庭指南：先比较，再决定
+
+- **算预算**：无需填写生日即可比较三种组合。按当地原公示价格、常规婴儿起种，并假设六个流感季共接种 7 剂灭活流感疫苗，免疫规划为 **0 元 / 22 剂**，增加常见自费项目为 **4,622–5,084 元 / 38 剂**，搭配联合疫苗为 **7,894–8,356 元 / 36 剂**。口服和注射分开计数，均不等于就诊次数。可切换流感假设、逐项查费用。超出婴儿起种示例的家庭会先看到产品程序，已有剂次可直接查看记录。浏览组合不会更改个人时间线。
+- **按月龄查**：输入已满月龄（0–216 个月）即可查当月项目。没有常规剂次的月份会指向下一个接种月龄；有生日时可定位到孩子的实际月龄。轮状按具体产品查起种周龄；沛儿 13 按首次接种年龄分段展示，既往剂次须由门诊核对。
+- **入托入学核对**：没有个人记录时，可以看满 2、3、6 岁的常规项目。填过生日后，可按指定日期对照本机记录、筛出待核对项、打印清单。已选替代方案与有日期的接种记录分别列出；请携接种证向门诊核对当地项目和正式查验结果。[入托入学查验办法](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202102/t20210209_513069.html)
+
+三个入口的设计参考了[新生儿疫苗方案评审](https://github.com/Marukon/newborn-vaccine-review/blob/main/index.html)。剂数、替代与费用由本项目的接种数据计算。
+
 ## 资料依据
 
 全国常规程序与可计入的相应剂次来自[国家疾控局、国家卫生健康委《国家免疫规划疫苗儿童免疫程序及说明（2026年版）》](https://www.ndcpa.gov.cn/jbkzzx/c100014/common/content/content_2073005020766703616.html)，项目内附同版 PDF。时间线与资料页按同一套剂次生成。特殊健康状态、迟种、已有剂次之间的衔接请带接种证向门诊核对。
 
-流感参考[中国疾控中心 2026–2027 年指南](https://ivdc.chinacdc.cn/cnic/fascc/202609/t20260903_1839790.htm)；自费疫苗分别链接[EV71 技术指南](https://www.chinacdc.cn/jkyj/crb2/bl/grxfxb/jswj_fxb/202409/P020240907592483972395.pdf)、河北疾控的[轮状病毒](https://www.hebeicdc.cn/jkdt/83253.jhtml)、[肺炎球菌](https://www.hebeicdc.cn/jkdt/83252.jhtml)和[水痘程序](https://www.hebeicdc.cn/jkdt/83254.jhtml)。原价格来自双桥区西大街街道社区卫生服务中心。资料页另列旧接种证品名、特定人群和暴露处置条目。界面参考了 [NHS 的分步提问设计](https://service-manual.nhs.uk/design-system/patterns/question-pages)。
+流感参考[中国疾控中心 2026–2027 年指南](https://ivdc.chinacdc.cn/cnic/fascc/202609/t20260903_1839790.htm)；自费疫苗分别链接[EV71 技术指南](https://www.chinacdc.cn/jkyj/crb2/bl/grxfxb/jswj_fxb/202409/P020240907592483972395.pdf)、中国疾控中心的[EV71 适龄提示](https://www.chinacdc.cn/jkkp/crb/bcr/202610/t20261027_1842511.html)、河北疾控的[轮状病毒](https://www.hebeicdc.cn/jkdt/83253.jhtml)、[肺炎球菌](https://www.hebeicdc.cn/jkdt/83252.jhtml)和[水痘程序](https://www.hebeicdc.cn/jkdt/83254.jhtml)。肺炎球菌不同起种年龄的剂次见[沛儿 13 中文说明书](https://labeling.pfizer.com/ShowLabeling.aspx?id=14515)。三价和六价轮状分别参考[轮状病毒免疫预防专家共识](https://www.chinacdc.cn/jkyj/crb2/bl/grxfxb/jswj_fxb/202409/P020240907592485015438.pdf)及[岳阳市公布的六价程序](https://yueyang.gov.cn/mobile/23184/23185/content_2369814.html)。原价格来自双桥区西大街街道社区卫生服务中心。资料页另列旧接种证品名、特定人群和暴露处置条目。界面参考了 [NHS 的分步提问设计](https://service-manual.nhs.uk/design-system/patterns/question-pages)。
 
 ## 本地打开与维护
 
-运行 `node serve.mjs`，浏览器打开[本机预览](http://127.0.0.1:8731/)。本项目是静态站点，无安装或构建步骤；也可直接打开 `index.html`。运行 `node --test planner.test.cjs` 验证日期、方案、资料关联与备份兼容。
+运行 `node serve.mjs`，浏览器打开[本机预览](http://127.0.0.1:8731/)。本项目是静态站点，无安装或构建步骤；也可直接打开 `index.html`。运行 `node --test planner.test.cjs family-guide.test.cjs` 验证日期、方案、资料关联、预算、入学核对与备份兼容。
 
 - `data.js`：常规剂次、来源、资料分类与原门诊价格。
 - `replacement.js`：替代方案、涉及剂次与历史保护。
 - `planner.js`：按日历月/周计算日期、近期安排、按季流感与备份读取。
+- `family-guide.js`、`family-guide-view.js`：家庭预算、逐月查询、按日期核对接种证。
 - `index.html`、`app.js`、`styles.css`：本地交互和打印视图。
