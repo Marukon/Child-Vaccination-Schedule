@@ -219,11 +219,5 @@
       "source": "/manifest.json",
       "cacheTtl": 86400
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/*",
-      "destination": "/index.html"
-    }
   ]
 }
